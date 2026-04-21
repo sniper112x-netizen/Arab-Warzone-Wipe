@@ -15,17 +15,17 @@
             height: 100vh;
             overflow: hidden;
             font-family: 'Orbitron', sans-serif;
-            /* استخدم رابط الصورة الأسطورية النهائي هنا */
-            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('https://raw.githubusercontent.com/sniper112x-netizen/Arab-Warzone-Wipe/main/legendary_logo.jpg.png');
+            /* تم تعديل المسار ليتوافق مع اسم صورتك المرفوعة */
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('legendary_logo.jpg.png');
             background-size: cover;
             background-position: center;
         }
         .overlay {
             text-align: center;
-            border: 2px solid #ff5252; /* لمسة حمراء تتناسب مع الشعار */
+            border: 2px solid #ff5252;
             padding: 40px;
             background: rgba(0, 0, 0, 0.88);
-            box-shadow: 0 0 70px rgba(255, 82, 82, 0.6); /* توهج خطر */
+            box-shadow: 0 0 70px rgba(255, 82, 82, 0.6);
             border-radius: 25px;
             backdrop-filter: blur(12px);
             max-width: 90%;
@@ -34,7 +34,7 @@
         }
         h1 {
             font-size: 3.2rem;
-            color: #ffc107; /* اللون الذهبي من الشعار */
+            color: #ffc107;
             text-transform: uppercase;
             letter-spacing: 12px;
             margin: 0;
@@ -73,54 +73,4 @@
             margin-top: 25px;
             font-size: 1rem;
             opacity: 0.9;
-            color: #ffc107; /* اللون الذهبي */
-        }
-    </style>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
-</head>
-<body>
-
-<div class="overlay">
-    <h1>ARAB WARZONE</h1>
-    <div class="sub-title">☢️ MAJOR SYSTEM WIPE INITIATED ☢️</div>
-    
-    <div id="timer">
-        <div class="time-part"><span id="days">00</span><span class="label">Days</span></div>
-        <div class="time-part separator"><span>:</span></div>
-        <div class="time-part"><span id="hours">00</span><span class="label">Hours</span></div>
-        <div class="time-part separator"><span>:</span></div>
-        <div class="time-part"><span id="minutes">00</span><span class="label">Min</span></div>
-        <div class="time-part separator"><span>:</span></div>
-        <div class="time-part"><span id="seconds">00</span><span class="label">Sec</span></div>
-    </div>
-
-    <div class="footer">Wipe Schedule: Thursday | 12:00 AM (Turkey Time)</div>
-</div>
-
-<script>
-    // موعد الويب: الخميس 23 أبريل 2026 الساعة 00:00 (توقيت تركيا)
-    const wipeTime = new Date("April 23, 2026 23:59:59").getTime();
-
-    const x = setInterval(function() {
-        const now = new Date().getTime();
-        const distance = wipeTime - now;
-
-        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const s = Math.floor((distance % (1000 * 60)) / 1000);
-
-        document.getElementById("days").innerHTML = d < 10 ? "0" + d : d;
-        document.getElementById("hours").innerHTML = h < 10 ? "0" + h : h;
-        document.getElementById("minutes").innerHTML = m < 10 ? "0" + m : m;
-        document.getElementById("seconds").innerHTML = s < 10 ? "0" + s : s;
-
-        if (distance < 0) {
-            clearInterval(x);
-            document.getElementById("timer").innerHTML = "WIPING IN PROGRESS...";
-        }
-    }, 1000);
-</script>
-
-</body>
-</html>
+            color: #ffc107;
