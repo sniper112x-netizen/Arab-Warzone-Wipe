@@ -15,43 +15,44 @@
             height: 100vh;
             overflow: hidden;
             font-family: 'Orbitron', sans-serif;
-            /* تم تعديل المسار ليتوافق مع اسم صورتك المرفوعة */
+            /* ربط الخلفية والتأكد من أنها في الخلف */
             background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('legendary_logo.jpg.png');
             background-size: cover;
             background-position: center;
+            background-attachment: fixed;
         }
         .overlay {
             text-align: center;
             border: 2px solid #ff5252;
             padding: 40px;
-            background: rgba(0, 0, 0, 0.88);
+            background: rgba(0, 0, 0, 0.85); /* تعتيم الخلفية قليلاً لإبراز الأرقام */
             box-shadow: 0 0 70px rgba(255, 82, 82, 0.6);
             border-radius: 25px;
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(10px);
             max-width: 90%;
-            border-top-width: 6px;
-            border-bottom-width: 6px;
+            z-index: 10; /* ضمان ظهورها فوق الخلفية */
+            position: relative;
         }
         h1 {
-            font-size: 3.2rem;
+            font-size: 3rem;
             color: #ffc107;
             text-transform: uppercase;
-            letter-spacing: 12px;
+            letter-spacing: 10px;
             margin: 0;
-            text-shadow: 0 0 25px #ffc107;
+            text-shadow: 0 0 20px #ffc107;
         }
         .sub-title {
             color: #ff5252;
-            font-size: 1.4rem;
-            margin-bottom: 35px;
-            letter-spacing: 6px;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            letter-spacing: 5px;
             font-weight: bold;
         }
         #timer {
-            font-size: 5.8rem;
+            font-size: 5rem;
             font-weight: bold;
             display: flex;
-            gap: 25px;
+            gap: 20px;
             justify-content: center;
         }
         .time-part {
@@ -59,18 +60,74 @@
             flex-direction: column;
         }
         .label {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             color: #aaa;
             text-transform: uppercase;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
         }
         .separator {
             color: #fff;
             opacity: 0.6;
-            margin-top: -12px;
         }
         .footer {
             margin-top: 25px;
-            font-size: 1rem;
-            opacity: 0.9;
+            font-size: 0.9rem;
             color: #ffc107;
+        }
+
+        /* تحسينات للهواتف */
+        @media (max-width: 768px) {
+            #timer { font-size: 2.5rem; gap: 10px; }
+            h1 { font-size: 1.5rem; letter-spacing: 3px; }
+            .overlay { padding: 20px; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="overlay">
+    <h1>ARAB WARZONE</h1>
+    <div class="sub-title">☢️ MAJOR SYSTEM WIPE INITIATED ☢️</div>
+    
+    <div id="timer">
+        <div class="time-part"><span id="days">00</span><span class="label">Days</span></div>
+        <div class="time-part separator"><span>:</span></div>
+        <div class="time-part"><span id="hours">00</span><span class="label">Hours</span></div>
+        <div class="time-part separator"><span>:</span></div>
+        <div class="time-part"><span id="minutes">00</span><span class="label">Min</span></div>
+        <div class="time-part separator"><span>:</span></div>
+        <div class="time-part"><span id="seconds">00</span><span class="label">Sec</span></div>
+    </div>
+
+    <div class="footer">Wipe Schedule: Thursday | 12:00 AM (Turkey Time)</div>
+</div>
+
+<script>
+    // تحديد موعد الويب (23 أبريل 2026)
+    const wipeTime = new Date("April 23, 2026 23:59:59").getTime();
+
+    const x = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = wipeTime - now;
+
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // التأكد من تحديث الأرقام في الواجهة
+        document.getElementById("days").innerHTML = (d < 10) ? "0" + d : d;
+        document.getElementById("hours").innerHTML = (h < 10) ? "0" + h : h;
+        document.getElementById("minutes").innerHTML = (m < 10) ? "0" + m : m;
+        document.getElementById("seconds").innerHTML = (s < 10) ? "0" + s : s;
+
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("timer").innerHTML = "WIPING IN PROGRESS...";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
