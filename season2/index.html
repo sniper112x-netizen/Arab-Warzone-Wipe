@@ -15,8 +15,8 @@
             height: 100vh;
             overflow: hidden;
             font-family: 'Orbitron', sans-serif;
-            /* ربط الخلفية والتأكد من أنها في الخلف */
-            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('legendary_logo.jpg.png');
+            /* ربط الخلفية والتأكد من أنها في الخلف - تم تصحيح المسار */
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('../legendary_logo.jpg.png');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -104,12 +104,12 @@
         <div class="time-part"><span id="seconds">00</span><span class="label">Sec</span></div>
     </div>
 
-    <div class="footer">Wipe Schedule: Monday | June 22, 2026 (60 Days Cycle)</div>
+    <div class="footer">Wipe Schedule: Tuesday | June 23, 2026 (61 Days Cycle)</div>
 </div>
 
 <script>
-    // التوقيت الجديد بعد 60 يوماً من الآن (22 يونيو 2026)
-    const wipeTime = new Date("June 22, 2026 00:00:00").getTime();
+    // التوقيت الجديد بعد 61 يوماً من تاريخ اليوم 23 أبريل (يصادف 23 يونيو)
+    const wipeTime = new Date("June 23, 2026 00:00:00").getTime();
 
     const x = setInterval(function() {
         const now = new Date().getTime();
